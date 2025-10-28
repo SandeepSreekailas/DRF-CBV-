@@ -1,0 +1,13 @@
+# Django stuff
+__pycache__/
+*.pyc
+*.sqlite3
+
+# Environment
+cbvenv/
+.env
+*.log
+
+# IDE
+.vscode/
+.idea/
