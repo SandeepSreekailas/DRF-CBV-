@@ -8,6 +8,7 @@ from .serializers import BookSerializer, UserRegisterSerializer, UserLoginSerial
 from rest_framework.authtoken.models import Token
 from rest_framework.authentication import TokenAuthentication
 from rest_framework.permissions import IsAuthenticated
+from rest_framework.permissions import AllowAny
 
 
 # Create your views here.
@@ -73,6 +74,9 @@ class BookDetailAPIView(APIView):
          return Response(status=status.HTTP_204_NO_CONTENT)
      
 class RegisterAPIView(APIView):
+    permission_classes = [AllowAny]  # overrides default
+
+
     def post(self, request):
         serializer=UserRegisterSerializer(data=request.data)
         if serializer.is_valid():
@@ -81,7 +85,6 @@ class RegisterAPIView(APIView):
             return Response({'message': 'User created successfully!','token': token.key}, status=status.HTTP_201_CREATED)
         return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
          
-
 class LoginAPIView(APIView):    
     def post(self, request):
         serializer = UserLoginSerializer(data=request.data)
